@@ -21,7 +21,7 @@ class LSTMTextGenerator(nn.Module):
         self.pad_idx=pad_idx
 
         self.embedding=nn.Embedding(vocab_size,embed_dim, padding_idx=pad_idx)
-        self.lstm=nn.LSTM(input_size=embed_dim, hidden_size=hidden_dim,num_layers=num_layers, batch_first=True,
+        self.lstm=nn.LSTM(embed_dim, hidden_dim,num_layers=num_layers, batch_first=True,
                           dropout=dropout if num_layers>1 else 0.0)
         self.fc=nn.Linear(hidden_dim,vocab_size)
     def forward(self, x, hidden=None):

@@ -1,0 +1,24 @@
+data:
+
+  raw_path: "C:/Users/Пользователь1/text_autocomplete/data/tweets.txt"
+  data_dir: "C:/Users/Пользователь1/text_autocomplete/data"
+  min_freq: 2
+  max_vocab_size: 20000
+  sample_size: 200000
+
+dataloader:
+  batch_size: 256
+  num_workers: 0
+
+model:
+  embed_dim: 128
+  hidden_dim: 128
+  num_layers: 2
+  dropout: 0.2
+
+training:
+  num_epochs: 10
+  lr: 0.001
+  save_dir: "C:/Users/Пользователь1/text_autocomplete/models"
+  rouge_every: 2
+  rouge_max_samples: 300
