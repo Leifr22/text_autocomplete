@@ -21,7 +21,7 @@
 ```
 text-autocomplete/
 ├── data/                            # Датасеты
-│   ├── tweets.txt                   # Исходный датасет (не в репозитории)
+│   ├── tweets.txt                   # Исходный датасет (не в удаленном репозитории)
 │   ├── dataset_processed.csv        # Очищенный датасет
 │   ├── train.csv                    # Тренировочная выборка
 │   ├── val.csv                      # Валидационная выборка
@@ -31,16 +31,16 @@ text-autocomplete/
 │   ├── data_utils.py                # Загрузка, очистка данных, словарь
 │   ├── next_token_dataset.py        # torch.Dataset и DataLoader
 │   ├── lstm_model.py                # LSTM-модель
-│   ├── eval_lstm.py                 # Замер ROUGE для LSTM
-│   ├── lstm_train.py                # Обучение LSTM
+│   ├── eval_lstm.py                 # Замеряем ROUGE для LSTM
+│   ├── lstm_train.py                # Тренируем LSTM
 │   └── eval_transformer_pipeline.py # Оценка distilgpt2
 │
 ├── configs/
 │   └── config.yaml                  # Гиперпараметры проекта
 │
-├── models/                          # Веса обученных моделей (не в репозитории)
+├── models/                          # Веса обученных моделей (не в удаленном репозитории)
 │
-├── solution.ipynb                   # Ноутбук с решением и выводами
+├── solution.ipynb                   # Ноутбук с решением и выводами + график
 ├── requirements.txt                 # Зависимости
 └── README.md
 ```
@@ -77,7 +77,7 @@ python src/lstm_train.py
 # Этап 4 — оценка distilgpt2
 python src/eval_transformer_pipeline.py
 ```
-
+В .py файлах используйте свою локальную директорию(там где расположен репозиторий)
 ## Архитектура LSTM-модели
 - Embedding (128) → LSTM (128, 2 слоя) → Dropout (0.2) → Linear (vocab_size)
 - Обучение: CrossEntropyLoss, Adam (lr=1e-3), gradient clipping (max_norm=5.0)
